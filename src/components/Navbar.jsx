@@ -1,8 +1,20 @@
-import React from "react";
+import React, { use } from "react";
 import logoImg from "../assets/image/logo.png";
-import { NavLink } from "react-router";
+import { Link, NavLink } from "react-router";
 import { FaRegCircleUser } from "react-icons/fa6";
+import { AuthContext } from "../context/AuthContext";
 const Navbar = () => {
+  const { user, signOutUser } = use(AuthContext);
+  const handleSignOut = () => {
+    signOutUser()
+      .then(() => {
+        console.log("sign out user");
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
   const links = (
     <>
       <li>
@@ -61,9 +73,20 @@ const Navbar = () => {
       </div>
       {/* navbar left */}
       <div className="navbar-end">
-        <NavLink to="/signIn" className="navBtn btnBland">
-          <a
-            href="#_"
+        {user ? 
+          <Link onClick={handleSignOut }
+            className="relative inline-flex items-center justify-start px-6 py-3 overflow-hidden font-medium transition-all bg-gray-50 rounded-4xl hover:bg-white group"
+          >
+            <span className="w-48 h-48 rounded rotate-[-40deg] bg-purple-600 absolute bottom-0 left-2 -translate-x-full ease-out duration-500 transition-all translate-y-full mb-9 ml-9 group-hover:ml-0 group-hover:mb-32 group-hover:translate-x-0"></span>
+
+            <span className="text-lg relative w-full flex items-center gap-2 text-left text-black transition-colors duration-300 ease-in-out group-hover:text-white">
+              
+              Sign Out
+            </span>
+          </Link>
+         : 
+          <Link
+            to="/signIn"
             className="relative inline-flex items-center justify-start px-6 py-3 overflow-hidden font-medium transition-all bg-gray-50 rounded-4xl hover:bg-white group"
           >
             <span className="w-48 h-48 rounded rotate-[-40deg] bg-purple-600 absolute bottom-0 left-2 -translate-x-full ease-out duration-500 transition-all translate-y-full mb-9 ml-9 group-hover:ml-0 group-hover:mb-32 group-hover:translate-x-0"></span>
@@ -72,8 +95,8 @@ const Navbar = () => {
               <FaRegCircleUser size="20px" />
               Sign In
             </span>
-          </a>
-        </NavLink>
+          </Link>
+        }
       </div>
     </div>
   );

@@ -1,12 +1,16 @@
-import './App.css'
+import React from 'react';
+import { RouterProvider } from 'react-router';
+import router from './router/router';
+import { ToastContainer } from 'react-toastify';
+
 
 function App() {
-
   return (
     <>
-      <h1>historical-artifacts-tracker</h1>
+      <RouterProvider router={router} />
+      <ToastContainer />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
