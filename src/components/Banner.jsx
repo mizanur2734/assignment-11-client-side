@@ -1,11 +1,16 @@
-import React from "react";
+import React, { useContext } from "react";
 import image1 from "../assets/image/Img3.jpg";
 import image2 from "../assets/image/Img1.jpg";
 import image3 from "../assets/image/Img5.jpg";
 import image4 from "../assets/image/Img4.jpg";
-// import { motion } from "motion/react"
+import Loading from "./Loading";
+import { AuthContext } from "../context/AuthContext";
 
 const Banner = () => {
+    const {loading} = useContext(AuthContext)
+    if(loading){
+        return <Loading/>
+    }
   return (
     <div className="w-full px-4 md:px-6 lg:px-8">
       <div className="carousel w-full rounded-xl overflow-hidden">
@@ -71,8 +76,6 @@ const Banner = () => {
             </a>
           </div>
         </div>
-
-       
 
         {/* Slide 3 */}
         <div id="slide3" className="carousel-item relative w-full">

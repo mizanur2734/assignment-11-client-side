@@ -3,9 +3,14 @@ import logInLottie from '../assets/image/signIn.json';
 import { AuthContext } from "../context/AuthContext";
 import { useContext } from "react";
 import { Link } from "react-router";
+import Loading from "../components/Loading";
 
 const SignIn = () => {
-  const { signInUser } = useContext(AuthContext);
+  const { signInUser, loading } = useContext(AuthContext);
+  
+    if(loading){
+        return <Loading/>
+    }
 
   const handleSignIn = (e) => {
     e.preventDefault();

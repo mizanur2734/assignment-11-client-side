@@ -6,10 +6,15 @@ import Swal from "sweetalert2";
 
 import { useContext } from "react";
 import { Link } from "react-router";
+import Loading from "../components/Loading";
 
 
 const SignUp = () => {
-  const { createUser, user, setUser, profile } = useContext(AuthContext);
+  const { createUser, user, setUser, profile, loading } = useContext(AuthContext);
+
+  if(loading){
+        return <Loading/>
+    }
   //   const [error, setError] = useState("");
 
   const handleRegister = (e) => {
