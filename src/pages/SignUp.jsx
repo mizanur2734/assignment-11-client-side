@@ -1,15 +1,16 @@
-import React, { useContext, useState } from "react";
 import signUpLottie from "../assets/image/signUp.json";
 import Lottie from "lottie-react";
 import { AuthContext } from "../context/AuthContext";
-import { toast } from "react-toastify";
+// import { toast } from "react-toastify";
 import Swal from "sweetalert2";
+
+import { useContext } from "react";
 import { Link } from "react-router";
 
 
 const SignUp = () => {
-  const { createUser } = useContext(AuthContext);
-  const [error, setError] = useState("");
+  const { createUser, user, setUser, profile } = useContext(AuthContext);
+  //   const [error, setError] = useState("");
 
   const handleRegister = (e) => {
     e.preventDefault();
@@ -21,31 +22,41 @@ const SignUp = () => {
     console.log(fullName, email, photoURL, password);
 
     // password validation
-    if (password.length < 6) {
-      toast.error("Password must be at least 6 characters long");
-      return;
-    }
-    if (!/[A-Z]/.test(password)) {
-      toast.error("Password must contain at least one uppercase letter.");
-      return;
-    }
-     if (!/[a-z]/.test(password)) {
-      toast.error("Password must contain at least one lowercase letter.");
-      return;
-    }
-    
+    // if (password.length < 6) {
+    //   toast.error("Password must be at least 6 characters long");
+    //   return;
+    // }
+    // if (!/[A-Z]/.test(password)) {
+    //   toast.error("Password must contain at least one uppercase letter.");
+    //   return;
+    // }
+    //  if (!/[a-z]/.test(password)) {
+    //   toast.error("Password must contain at least one lowercase letter.");
+    //   return;
+    // }
 
     // create user
     createUser(email, password)
-      .then((userCredential) => {
-         const user = userCredential.user;
-        Swal.fire({
-          position: "top-end",
-          icon: "success",
-          title: "Your work has been saved",
-          showConfirmButton: false,
-          timer: 1500,
-        });
+      .then((result) => {
+        console.log(result.user);
+
+        // profile
+        profile({
+          displayName: fullName,
+          photoURL: photoURL,
+        })
+          // updateProfile
+          .then(() => {
+            const updateProfile = {
+              ...user,
+              displayName: fullName,
+              photoURL: photoURL,
+            };
+            setUser(updateProfile);
+          })
+          .catch((error) => {
+            console.log(error);
+          });
       })
       .catch((error) => {
         console.log(error);
@@ -53,11 +64,12 @@ const SignUp = () => {
   };
 
   return (
-    <div className="hero bg-base-200 min-h-screen">
-      <div className="hero-content flex-col lg:flex-row-reverse">
+    <div className="hero bg-base-200">
+      <div className="hero-content flex-col-reverse lg:flex-row-reverse">
         <div className="text-center lg:text-left">
           <Lottie
-            style={{ width: "220px" }}
+          className="w-55 md:w-64 lg:w-72"
+            // style={{ width: "220px" }}
             animationData={signUpLottie}
             loop={true}
           ></Lottie>

@@ -1,10 +1,13 @@
-import React, { use } from "react";
+import React, { useContext } from "react";
 import logoImg from "../assets/image/logo.png";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink } from "react-router-dom";
 import { FaRegCircleUser } from "react-icons/fa6";
 import { AuthContext } from "../context/AuthContext";
+import { FaUserCircle } from "react-icons/fa";
+
 const Navbar = () => {
-  const { user, signOutUser } = use(AuthContext);
+  const { user, signOutUser } = useContext(AuthContext);
+
   const handleSignOut = () => {
     signOutUser()
       .then(() => {
@@ -21,7 +24,7 @@ const Navbar = () => {
         <NavLink
           to="/"
           className={({ isActive }) =>
-            `text-lg ${isActive ? "underline font-semibold" : ""}`
+            `text-base md:text-lg ${isActive ? "underline font-semibold" : ""}`
           }
         >
           Home
@@ -31,72 +34,99 @@ const Navbar = () => {
   );
 
   return (
-    <div className="navbar bg-base-100 shadow-sm px-8 my-4">
+    <div className="navbar bg-base-100 shadow-sm px-4 md:px-6 lg:px-8 py-4">
+      {/* Navbar Start */}
       <div className="navbar-start">
+        {/* Mobile Menu */}
         <div className="dropdown">
-          <div tabIndex={0} role="button" className="lg:hidden gap-0">
+          <label tabIndex={0} className="btn btn-ghost lg:hidden">
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5"
+              className="h-6 w-6"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
             >
-              {" "}
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth="2"
                 d="M4 6h16M4 12h8m-8 6h16"
-              />{" "}
+              />
             </svg>
-          </div>
+          </label>
           <ul
             tabIndex={0}
-            className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+            className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52"
           >
             {links}
           </ul>
         </div>
-        <a className="flex text-xl gap-0">
-          <img className="hidden lg:block" src={logoImg} alt="" />
-          <h2 className="text-2xl hidden lg:block lg:text-4xl font-bold [text-shadow:_7px_5px_9px_rgb(20,133,135)]">
+        {/* Logo */}
+        <Link to="/" className="flex items-center gap-2">
+          <img
+            className="w-10 h-10 hidden sm:block object-contain"
+            src={logoImg}
+            alt="Logo"
+          />
+          <h2 className="text-xl md:text-2xl lg:text-3xl font-bold hidden sm:block [text-shadow:_7px_5px_9px_rgb(20,133,135)]">
             <span className="bg-gradient-to-r from-[#336bff] to-[#335cff] bg-clip-text text-transparent">
               Li
             </span>
             Quest
           </h2>
-        </a>
+        </Link>
       </div>
-      <div className="navbar-center hidden lg:flex">
-        <ul className="menu menu-horizontal">{links}</ul>
-      </div>
-      {/* navbar left */}
-      <div className="navbar-end">
-        {user ? 
-          <Link onClick={handleSignOut }
-            className="relative inline-flex items-center justify-start px-6 py-3 overflow-hidden font-medium transition-all bg-gray-50 rounded-4xl hover:bg-white group"
-          >
-            <span className="w-48 h-48 rounded rotate-[-40deg] bg-purple-600 absolute bottom-0 left-2 -translate-x-full ease-out duration-500 transition-all translate-y-full mb-9 ml-9 group-hover:ml-0 group-hover:mb-32 group-hover:translate-x-0"></span>
 
-            <span className="text-lg relative w-full flex items-center gap-2 text-left text-black transition-colors duration-300 ease-in-out group-hover:text-white">
-              
-              Sign Out
-            </span>
-          </Link>
-         : 
+      {/* Navbar Center */}
+      <div className="navbar-center hidden lg:flex">
+        <ul className="menu menu-horizontal space-x-2">{links}</ul>
+      </div>
+
+      {/* Navbar End */}
+      <div className="navbar-end flex items-center gap-3">
+        {/* Profile Icon */}
+        <NavLink className="items-center">
+          {user ? (
+            <div className="relative group inline-block avatar avatar-online">
+              <div className="w-10 md:w-11 rounded-full">
+                <img
+                  src={user.photoURL}
+                  alt="Profile"
+                  className="w-full h-full rounded-full"
+                />
+              </div>
+              <h1
+                className="absolute top-full left-1/2 translate-x-[-50%] mt-2 
+                text-sm text-black rounded px-2 py-1 font-semibold bg-white 
+                opacity-0 group-hover:opacity-100 transition-opacity duration-300 
+                whitespace-nowrap z-10"
+              >
+                {user.displayName}
+              </h1>
+            </div>
+          ) : (
+            <FaUserCircle size={28} className="text-gray-600" />
+          )}
+        </NavLink>
+
+        {/* Auth Button */}
+        {user ? (
+          <button
+            onClick={handleSignOut}
+            className="btn btn-sm md:btn-md border-cyan-400 text-cyan-600  hover:bg-purple-700 transition-all duration-300 rounded-full px-4"
+          >
+            Sign Out
+          </button>
+        ) : (
           <Link
             to="/signIn"
-            className="relative inline-flex items-center justify-start px-6 py-3 overflow-hidden font-medium transition-all bg-gray-50 rounded-4xl hover:bg-white group"
+            className="btn btn-sm md:btn-md border-cyan-400 text-cyan-600  border-1  hover:bg-purple-700 transition-all duration-300 rounded-full px-4 flex items-center gap-2"
           >
-            <span className="w-48 h-48 rounded rotate-[-40deg] bg-purple-600 absolute bottom-0 left-2 -translate-x-full ease-out duration-500 transition-all translate-y-full mb-9 ml-9 group-hover:ml-0 group-hover:mb-32 group-hover:translate-x-0"></span>
-
-            <span className="text-lg relative w-full flex items-center gap-2 text-left text-black transition-colors duration-300 ease-in-out group-hover:text-white">
-              <FaRegCircleUser size="20px" />
-              Sign In
-            </span>
+            <FaRegCircleUser />
+            Sign In
           </Link>
-        }
+        )}
       </div>
     </div>
   );
