@@ -15,7 +15,7 @@ const Banner = () => {
     <div className="w-full px-4 md:px-6 lg:px-8">
       <div className="carousel w-full rounded-xl overflow-hidden">
         {/* Slide 1 */}
-        <div id="slide1" className="carousel-item relative w-full">
+        <div id="slide1" className="hover:scale-105 transition-transform duration-500 carousel-item relative w-full">
            <div className="relative w-full h-56 md:h-80 lg:h-[420px]">
             <img
               src={image3}

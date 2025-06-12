@@ -1,10 +1,8 @@
 import signUpImg from "../assets/image/signUp.json";
 import Lottie from "lottie-react";
-import { AuthContext } from "../context/AuthContext";
-// import { toast } from "react-toastify";
-import Swal from "sweetalert2";
-
 import { useContext } from "react";
+import { AuthContext } from "../context/AuthContext";
+import Swal from "sweetalert2";
 import { Link } from "react-router-dom";
 import Loading from "../components/Loading";
 
