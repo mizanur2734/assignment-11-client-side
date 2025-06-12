@@ -16,7 +16,7 @@ const Banner = () => {
       <div className="carousel w-full rounded-xl overflow-hidden">
         {/* Slide 1 */}
         <div id="slide1" className="carousel-item relative w-full">
-           <div className="relative w-full h-64 md:h-96 lg:h-[500px]">
+           <div className="relative w-full h-56 md:h-80 lg:h-[420px]">
             <img
               src={image3}
               className="w-full h-full object-cover rounded-xl"
@@ -48,7 +48,7 @@ const Banner = () => {
 
         {/* Slide 2 */}
         <div id="slide2" className="carousel-item relative w-full">
-          <div className="relative w-full h-64 md:h-96 lg:h-[500px]">
+          <div className="relative w-full h-56 md:h-80 lg:h-[420px]">
             <img
               src={image2}
               className="w-full h-full object-cover rounded-xl"
@@ -79,7 +79,7 @@ const Banner = () => {
 
         {/* Slide 3 */}
         <div id="slide3" className="carousel-item relative w-full">
-          <div className="relative w-full h-64 md:h-96 lg:h-[500px]">
+          <div className="relative w-full h-56 md:h-80 lg:h-[420px]">
             <img
               src={image1}
               className="w-full h-full object-cover rounded-xl"
@@ -111,7 +111,7 @@ const Banner = () => {
 
         {/* Slide 4 */}
         <div id="slide4" className="carousel-item relative w-full">
-          <div className="relative w-full h-64 md:h-96 lg:h-[500px]">
+          <div className="relative w-full h-56 md:h-80 lg:h-[420px]">
             <img
               src={image4}
               className="w-full h-full object-cover rounded-xl"

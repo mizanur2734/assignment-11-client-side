@@ -34,7 +34,7 @@ const Navbar = () => {
   );
 
   return (
-    <div className="navbar bg-base-100 shadow-sm px-4 md:px-6 lg:px-8 py-4">
+    <div className="navbar bg-base-100 shadow-sm px-4 md:px-6 lg:px-8 py-2">
       {/* Navbar Start */}
       <div className="navbar-start">
         {/* Mobile Menu */}
@@ -62,6 +62,7 @@ const Navbar = () => {
             {links}
           </ul>
         </div>
+
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
           <img
@@ -89,7 +90,7 @@ const Navbar = () => {
         <NavLink className="items-center">
           {user ? (
             <div className="relative group inline-block avatar avatar-online">
-              <div className="w-10 md:w-11 rounded-full">
+              <div className="w-9 md:w-10 rounded-full">
                 <img
                   src={user.photoURL}
                   alt="Profile"
@@ -106,7 +107,7 @@ const Navbar = () => {
               </h1>
             </div>
           ) : (
-            <FaUserCircle size={28} className="text-gray-600" />
+            <FaUserCircle size={26} className="text-gray-600" />
           )}
         </NavLink>
 
@@ -114,14 +115,14 @@ const Navbar = () => {
         {user ? (
           <button
             onClick={handleSignOut}
-            className="btn btn-sm md:btn-md border-cyan-400 text-cyan-600  hover:bg-purple-700 transition-all duration-300 rounded-full px-4"
+            className="btn btn-sm border-cyan-400 text-cyan-600 hover:bg-purple-700 transition-all duration-300 rounded-full px-4"
           >
             Sign Out
           </button>
         ) : (
           <Link
             to="/signIn"
-            className="btn btn-sm md:btn-md border-cyan-400 text-cyan-600  border-1  hover:bg-purple-700 transition-all duration-300 rounded-full px-4 flex items-center gap-2"
+            className="btn btn-sm border-cyan-400 text-cyan-600 border-1 hover:bg-purple-700 transition-all duration-300 rounded-full px-4 flex items-center gap-2"
           >
             <FaRegCircleUser />
             Sign In

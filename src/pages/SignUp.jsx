@@ -1,11 +1,11 @@
-import signUpLottie from "../assets/image/signUp.json";
+import signUpImg from "../assets/image/signUp.json";
 import Lottie from "lottie-react";
 import { AuthContext } from "../context/AuthContext";
 // import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 
 import { useContext } from "react";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import Loading from "../components/Loading";
 
 
@@ -74,8 +74,8 @@ const SignUp = () => {
         <div className="text-center lg:text-left">
           <Lottie
           className="w-55 md:w-64 lg:w-72"
-            // style={{ width: "220px" }}
-            animationData={signUpLottie}
+            animationData={signUpImg}
+            alt="Sign UP"
             loop={true}
           ></Lottie>
         </div>
