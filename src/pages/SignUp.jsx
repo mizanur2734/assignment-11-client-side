@@ -5,6 +5,7 @@ import { AuthContext } from "../context/AuthContext";
 import Swal from "sweetalert2";
 import { Link } from "react-router-dom";
 import Loading from "../components/Loading";
+import SocialLogin from "../components/SocialLogin";
 
 
 const SignUp = () => {
@@ -118,6 +119,7 @@ const SignUp = () => {
                 <span> Here</span>
               </Link>
             </p>
+          <SocialLogin></SocialLogin>
           </div>
         </div>
       </div>

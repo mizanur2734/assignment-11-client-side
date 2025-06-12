@@ -4,6 +4,7 @@ import { AuthContext } from "../context/AuthContext";
 import { useContext } from "react";
 import { Link } from "react-router";
 import Loading from "../components/Loading";
+import SocialLogin from "../components/SocialLogin";
 
 const SignIn = () => {
   const { signInUser, loading } = useContext(AuthContext);
@@ -71,6 +72,7 @@ const SignIn = () => {
                 Sign Up
               </Link>
             </p>
+            <SocialLogin></SocialLogin>
           </div>
         </div>
       </div>

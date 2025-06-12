@@ -19,6 +19,8 @@ const Footer = () => {
                 Li
               </span>
               Quest
+
+              
             </h2>
           </Link>
           <p className="text-sm text-gray-300">
