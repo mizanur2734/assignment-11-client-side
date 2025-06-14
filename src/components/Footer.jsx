@@ -1,26 +1,25 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 import logoImg from "../assets/image/logo.png";
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
 
 const Footer = () => {
+  useEffect(() => {
+    AOS.init({
+      duration: 1000,
+      once: true,
+    });
+  }, []);
+
   return (
     <footer className="bg-gray-800 text-white py-10 px-4">
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10">
-        {/* Website Info */}
-        <div>
+        <div data-aos="zoom-in">
           <Link to="/" className="flex items-center gap-2 mb-2">
-            <img
-              className="w-10 h-10 object-contain"
-              src={logoImg}
-              alt="Logo"
-            />
-            <h2 className="text-xl md:text-2xl lg:text-3xl font-bold  [text-shadow:_7px_5px_9px_rgb(20,133,135)]">
-              <span className="bg-gradient-to-r from-[#336bff] to-[#335cff] bg-clip-text text-transparent">
-                Li
-              </span>
-              Quest
-
-              
+            <img className="w-10 h-10 object-contain" src={logoImg} alt="Logo" />
+            <h2 className="text-xl md:text-2xl lg:text-3xl font-bold [text-shadow:_7px_5px_9px_rgb(20,133,135)]">
+              <span className="bg-gradient-to-r from-[#336bff] to-[#335cff] bg-clip-text text-transparent">Li</span>Quest
             </h2>
           </Link>
           <p className="text-sm text-gray-300">
@@ -28,8 +27,7 @@ const Footer = () => {
           </p>
         </div>
 
-        {/* Useful Links */}
-        <div className="md:ml-6 lg:ml-40">
+        <div data-aos="fade-up" className="md:ml-6 lg:ml-40">
           <h3 className="text-xl font-semibold mb-3">Quick Links</h3>
           <ul className="space-y-2">
             <li><a href="/" className="hover:underline">Home</a></li>
@@ -39,8 +37,7 @@ const Footer = () => {
           </ul>
         </div>
 
-        {/* Contact & Social */}
-        <div className="md:ml-4 lg:ml-20">
+        <div data-aos="fade-left" className="md:ml-4 lg:ml-20">
           <h3 className="text-xl font-semibold mb-3">Contact & Social</h3>
           <p className="text-gray-300 text-sm">Email: info@artifactgallery.com</p>
           <div className="flex gap-4 mt-3">

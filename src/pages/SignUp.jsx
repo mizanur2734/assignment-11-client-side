@@ -6,10 +6,11 @@ import Swal from "sweetalert2";
 import { Link } from "react-router-dom";
 import Loading from "../components/Loading";
 import SocialLogin from "../components/SocialLogin";
+import { toast } from "react-toastify";
 
 
 const SignUp = () => {
-  const { createUser, user, setUser, profile, loading } = useContext(AuthContext);
+  const { createUser, setUser, profile, loading } = useContext(AuthContext);
 
   if(loading){
         return <Loading/>
@@ -26,23 +27,30 @@ const SignUp = () => {
     console.log(fullName, email, photoURL, password);
 
     // password validation
-    // if (password.length < 6) {
-    //   toast.error("Password must be at least 6 characters long");
-    //   return;
-    // }
-    // if (!/[A-Z]/.test(password)) {
-    //   toast.error("Password must contain at least one uppercase letter.");
-    //   return;
-    // }
-    //  if (!/[a-z]/.test(password)) {
-    //   toast.error("Password must contain at least one lowercase letter.");
-    //   return;
-    // }
+    if (password.length < 6) {
+      toast.error("Password must be at least 6 characters long");
+      return;
+    }
+    if (!/[A-Z]/.test(password)) {
+      toast.error("Password must contain at least one uppercase letter.");
+      return;
+    }
+     if (!/[a-z]/.test(password)) {
+      toast.error("Password must contain at least one lowercase letter.");
+      return;
+    }
 
     // create user
     createUser(email, password)
-      .then((result) => {
-        console.log(result.user);
+      .then((userCredential) => {
+        const user = userCredential.user
+        Swal.fire({
+      icon: 'success',
+      title: 'Register Successful!',
+      text: 'Welcome back!',
+      timer: 2000,
+      showConfirmButton: false
+    });
 
         // profile
         profile({

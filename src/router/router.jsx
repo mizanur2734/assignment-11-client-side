@@ -7,6 +7,8 @@ import HomePage from '../pages/HomePage';
 import SignIn from '../pages/SignIn';
 import SignUp from '../pages/SignUp';
 import ErrorPage from '../pages/ErrorPage';
+import AllArtifacts from '../pages/AllArtifacts';
+import AddArtifacts from '../pages/AddArtifacts';
 
 
 const router = createBrowserRouter([
@@ -18,6 +20,14 @@ const router = createBrowserRouter([
       {
         index: true,
         Component: HomePage
+      },
+      {
+       path:'/allArtifacts',
+       Component: AllArtifacts
+      },
+      {
+         path: "/addArtifact",
+         Component: AddArtifacts
       },
       {
         path:"/signUp",
