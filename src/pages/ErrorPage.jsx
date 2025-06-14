@@ -18,7 +18,6 @@ const ErrorPage = () => {
         <p className="text-xl font-semibold mt-3">
           Oops! The Page you're looking for doesn't exist
         </p>
-        <Link to="/">
           <div>
             <Link to="/">
               <button className="btn mt-5 bg-[#56b92f] rounded-sm p-3 text-white font-bold hover:bg-[#498147] ">
@@ -26,7 +25,6 @@ const ErrorPage = () => {
               </button>
             </Link>
           </div>
-        </Link>
       </div>
     </div>
     );

@@ -9,6 +9,7 @@ import SignUp from '../pages/SignUp';
 import ErrorPage from '../pages/ErrorPage';
 import AllArtifacts from '../pages/AllArtifacts';
 import AddArtifacts from '../pages/AddArtifacts';
+import ArtifactsDetails from '../pages/ArtifactsDetails';
 
 
 const router = createBrowserRouter([
@@ -20,6 +21,10 @@ const router = createBrowserRouter([
       {
         index: true,
         Component: HomePage
+      },
+      {
+        path: '/artifacts/:id',
+        Component: ArtifactsDetails
       },
       {
        path:'/allArtifacts',
