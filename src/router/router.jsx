@@ -10,6 +10,7 @@ import ErrorPage from '../pages/ErrorPage';
 import AllArtifacts from '../pages/AllArtifacts';
 import AddArtifacts from '../pages/AddArtifacts';
 import ArtifactsDetails from '../pages/ArtifactsDetails';
+import PrivateRoute from '../routes/PrivateRoute';
 
 
 const router = createBrowserRouter([
@@ -24,7 +25,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/artifacts/:id',
-        Component: ArtifactsDetails
+        element: <PrivateRoute><ArtifactsDetails></ArtifactsDetails></PrivateRoute>
       },
       {
        path:'/allArtifacts',

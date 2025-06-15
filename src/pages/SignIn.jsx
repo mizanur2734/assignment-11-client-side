@@ -2,7 +2,7 @@ import Lottie from "lottie-react";
 import logInLottie from "../assets/image/signIn.json";
 import { AuthContext } from "../context/AuthContext";
 import { useContext } from "react";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import Loading from "../components/Loading";
 import SocialLogin from "../components/SocialLogin";
 import { toast } from "react-toastify";
@@ -10,6 +10,12 @@ import Swal from "sweetalert2";
 
 const SignIn = () => {
   const { signInUser, loading } = useContext(AuthContext);
+
+  const location = useLocation()
+  const navigate = useNavigate()
+  const from = location.state || '/'
+  console.log('location in sign in page', location)
+  
 
   if (loading) {
     return <Loading />;
@@ -45,6 +51,7 @@ const SignIn = () => {
           timer: 2000,
           showConfirmButton: false,
         });
+        navigate(from)
       })
       .catch((error) => {
         console.log(error);
@@ -95,7 +102,7 @@ const SignIn = () => {
                 Sign Up
               </Link>
             </p>
-            <SocialLogin></SocialLogin>
+            <SocialLogin from={from}></SocialLogin>
           </div>
         </div>
       </div>

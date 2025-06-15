@@ -30,9 +30,9 @@ const Banner = () => {
                 impact of iconic artifacts that transformed societies and
                 recorded human history.
               </p>
-              <a href="#_" class="lg:mt-6 mt-2 rounded-md px-6 py-3 m-1 overflow-hidden relative group cursor-pointer border-2 font-medium bg-[#0080db4f] border-cyan-600 text-white">
-              <span class="absolute w-64 h-0 transition-all duration-300 origin-center rotate-45 -translate-x-20 bg-cyan-600 top-1/2 group-hover:h-64 group-hover:-translate-y-32 ease"></span>
-             <span class="relative text-white transition duration-300 group-hover:text-white ease">Learn More</span>
+              <a href="#_" className="lg:mt-6 mt-2 rounded-md px-6 py-3 m-1 overflow-hidden relative group cursor-pointer border-2 font-medium bg-[#0080db4f] border-cyan-600 text-white">
+              <span className="absolute w-64 h-0 transition-all duration-300 origin-center rotate-45 -translate-x-20 bg-cyan-600 top-1/2 group-hover:h-64 group-hover:-translate-y-32 ease"></span>
+             <span className="relative text-white transition duration-300 group-hover:text-white ease">Learn More</span>
              </a>
             </div>
           </div>
@@ -61,9 +61,9 @@ const Banner = () => {
                 Journey through time as we uncover how ancient tools, symbols,
                 and structures continue to shape modern knowledge and culture.
               </p>
-              <a href="#_" class="lg:mt-6 mt-2 rounded-md px-6 py-3 m-1 overflow-hidden relative group cursor-pointer border-2 font-medium bg-[#0080db4f] border-cyan-600 text-white">
-              <span class="absolute w-64 h-0 transition-all duration-300 origin-center rotate-45 -translate-x-20 bg-cyan-600 top-1/2 group-hover:h-64 group-hover:-translate-y-32 ease"></span>
-             <span class="relative text-white transition duration-300 group-hover:text-white ease">Learn More</span>
+              <a href="#_" className="lg:mt-6 mt-2 rounded-md px-6 py-3 m-1 overflow-hidden relative group cursor-pointer border-2 font-medium bg-[#0080db4f] border-cyan-600 text-white">
+              <span className="absolute w-64 h-0 transition-all duration-300 origin-center rotate-45 -translate-x-20 bg-cyan-600 top-1/2 group-hover:h-64 group-hover:-translate-y-32 ease"></span>
+             <span className="relative text-white transition duration-300 group-hover:text-white ease">Learn More</span>
              </a>
             </div>
           </div>
@@ -93,9 +93,9 @@ const Banner = () => {
                 behind relics that defined ancient civilizations and still
                 inspire curiosity today.
               </p>
-              <a href="#_" class="lg:mt-6 mt-2 rounded-md px-6 py-3 m-1 overflow-hidden relative group cursor-pointer border-2 font-medium bg-[#0080db4f] border-cyan-600 text-white">
-              <span class="absolute w-64 h-0 transition-all duration-300 origin-center rotate-45 -translate-x-20 bg-cyan-600 top-1/2 group-hover:h-64 group-hover:-translate-y-32 ease"></span>
-             <span class="relative text-white transition duration-300 group-hover:text-white ease">Learn More</span>
+              <a href="#_" className="lg:mt-6 mt-2 rounded-md px-6 py-3 m-1 overflow-hidden relative group cursor-pointer border-2 font-medium bg-[#0080db4f] border-cyan-600 text-white">
+              <span className="absolute w-64 h-0 transition-all duration-300 origin-center rotate-45 -translate-x-20 bg-cyan-600 top-1/2 group-hover:h-64 group-hover:-translate-y-32 ease"></span>
+             <span className="relative text-white transition duration-300 group-hover:text-white ease">Learn More</span>
              </a>
             </div>
           </div>
@@ -125,9 +125,9 @@ const Banner = () => {
                 together humanity's past, shedding light on ancient traditions,
                 beliefs, and innovation.
               </p>
-              <a href="#_" class="lg:mt-6 mt-2 rounded-md px-6 py-3 m-1 overflow-hidden relative group cursor-pointer border-2 font-medium bg-[#0080db4f] border-cyan-600 text-white">
-              <span class="absolute w-64 h-0 transition-all duration-300 origin-center rotate-45 -translate-x-20 bg-cyan-600 top-1/2 group-hover:h-64 group-hover:-translate-y-32 ease"></span>
-             <span class="relative text-white transition duration-300 group-hover:text-white ease">Learn More</span>
+              <a href="#_" className="lg:mt-6 mt-2 rounded-md px-6 py-3 m-1 overflow-hidden relative group cursor-pointer border-2 font-medium bg-[#0080db4f] border-cyan-600 text-white">
+              <span className="absolute w-64 h-0 transition-all duration-300 origin-center rotate-45 -translate-x-20 bg-cyan-600 top-1/2 group-hover:h-64 group-hover:-translate-y-32 ease"></span>
+             <span className="relative text-white transition duration-300 group-hover:text-white ease">Learn More</span>
              </a>
             </div>
           </div>

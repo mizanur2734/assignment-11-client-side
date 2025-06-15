@@ -28,6 +28,7 @@ const FeaturedCard = ({ artifact }) => {
         </div>
       </div>
     </div>
+    
   );
 };
 
