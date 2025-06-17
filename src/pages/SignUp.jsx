@@ -3,7 +3,7 @@ import Lottie from "lottie-react";
 import { useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
 import Swal from "sweetalert2";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import Loading from "../components/Loading";
 import SocialLogin from "../components/SocialLogin";
 import { toast } from "react-toastify";
@@ -12,10 +12,14 @@ import { toast } from "react-toastify";
 const SignUp = () => {
   const { createUser, setUser, profile, loading } = useContext(AuthContext);
 
+  const location = useLocation()
+    const navigate = useNavigate()
+    const from = location.state || '/'
+    console.log('location in sign in page', location)
+
   if(loading){
         return <Loading/>
     }
-  //   const [error, setError] = useState("");
 
   const handleRegister = (e) => {
     e.preventDefault();
@@ -51,6 +55,7 @@ const SignUp = () => {
       timer: 2000,
       showConfirmButton: false
     });
+    navigate(from)
 
         // profile
         profile({

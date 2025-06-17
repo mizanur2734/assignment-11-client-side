@@ -110,7 +110,7 @@ const AddArtifacts = () => {
         />
         
         <input readOnly value={user?.displayName} className="input input-bordered w-full" />
-        <input readOnly value={user?.email} className="input input-bordered w-full " />
+        <input readOnly value={user?.email} className="input input-bordered w-full" />
 
         {/* Submit Button - full width across 2 columns */}
         <div className="md:col-span-2">

@@ -6,7 +6,7 @@ import { useLocation } from 'react-router';
 const PrivateRoute = ({children}) => {
     const {user} = use(AuthContext)
     const location = useLocation()
-    // console.log(location.pathname)
+    console.log(location.pathname)
 
     if(!user){
        return <Navigate to='/signIn' state={location.pathname}></Navigate>

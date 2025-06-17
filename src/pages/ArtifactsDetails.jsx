@@ -5,9 +5,11 @@ const ArtifactDetails = () => {
   const { id } = useParams();
   const [artifact, setArtifact] = useState(null);
   const [likeCount, setLikeCount] = useState(0);
+  const [liked, setLiked] = useState(false); // liked state যোগ করা হলো
   const [error, setError] = useState("");
 
   useEffect(() => {
+   
     fetch(`http://localhost:3000/artifacts/${id}`)
       .then(res => {
         if (!res.ok) throw new Error("Artifact not found");
@@ -16,6 +18,7 @@ const ArtifactDetails = () => {
       .then(data => {
         setArtifact(data);
         setLikeCount(data.likeCount || 0);
+        setLiked(data.userLiked || false);
       })
       .catch(err => {
         console.error(err);
@@ -23,22 +26,32 @@ const ArtifactDetails = () => {
       });
   }, [id]);
 
-  const handleLike = () => {
+  const handleLikeToggle = () => {
+    const newLiked = !liked; 
+
+    setLiked(newLiked);
+    setLikeCount(prevCount => newLiked ? prevCount + 1 : prevCount - 1);
+
     fetch(`http://localhost:3000/like/${id}`, {
       method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ liked: newLiked }),
     })
-      .then(res => {
-        return res.json();
-      })
+      .then(res => res.json())
       .then(data => {
-        console.log(data)
         if (data.likeCount !== undefined) {
-          setLikeCount(likeCount + 1);
+          setLikeCount(data.likeCount); 
+        } else {
+          setLiked(!newLiked);
+          setLikeCount(prevCount => newLiked ? prevCount - 1 : prevCount + 1);
+          alert("Failed to update like status.");
         }
       })
       .catch(err => {
         console.error(err);
-        alert("Failed to like this artifact.");
+        setLiked(!newLiked);
+        setLikeCount(prevCount => newLiked ? prevCount - 1 : prevCount + 1);
+        alert("Failed to update like status.");
       });
   };
 
@@ -68,10 +81,12 @@ const ArtifactDetails = () => {
 
       <div className="mt-6">
         <button
-          onClick={handleLike}
-          className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700"
+          onClick={handleLikeToggle}
+          className={`px-4 py-2 rounded ${
+            liked ? "bg-red-600 text-white hover:bg-red-700" : "bg-gray-300 text-gray-700 hover:bg-gray-400"
+          }`}
         >
-          ❤️ Like ({likeCount})
+          {liked ? "❤️ Liked" : "🤍 Like"} ({likeCount})
         </button>
       </div>
     </div>

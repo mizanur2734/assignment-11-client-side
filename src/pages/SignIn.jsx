@@ -10,7 +10,7 @@ import Swal from "sweetalert2";
 
 const SignIn = () => {
   const { signInUser, loading } = useContext(AuthContext);
-
+  
   const location = useLocation()
   const navigate = useNavigate()
   const from = location.state || '/'

@@ -3,17 +3,19 @@ import { Link } from "react-router-dom";
 
 const AllArtifacts = () => {
   const [artifacts, setArtifacts] = useState([]);
+  const [search, setSearch] = useState("")
 
   useEffect(() => {
-    fetch("http://localhost:3000/artifacts")
+    fetch(`http://localhost:3000/searchArtifacts?searchParams=${search}`)
       .then((res) => res.json())
       .then((data) => setArtifacts(data))
       .catch((err) => console.error("Error fetching artifacts:", err));
-  }, []);
-
+  }, [search]);
+  console.log('search',search, artifacts)
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
       <h2 className="text-3xl text-white font-bold text-center mb-8">All Artifacts</h2>
+     <input type="text" name="search" id=""  placeholder='Search by name' className='input w-full my-10 p-6 rounded-4xl border-3'  onChange={(e) => setSearch(e.target.value)}/>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
         {artifacts.map((artifact) => (
           <div

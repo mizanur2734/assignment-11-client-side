@@ -11,6 +11,8 @@ import AllArtifacts from '../pages/AllArtifacts';
 import AddArtifacts from '../pages/AddArtifacts';
 import ArtifactsDetails from '../pages/ArtifactsDetails';
 import PrivateRoute from '../routes/PrivateRoute';
+import MyArtifacts from '../pages/MyArtifacts';
+import MyUpdate from '../pages/MyUpdate';
 
 
 const router = createBrowserRouter([
@@ -21,7 +23,7 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        Component: HomePage
+        Component: HomePage,
       },
       {
         path: '/artifacts/:id',
@@ -33,7 +35,16 @@ const router = createBrowserRouter([
       },
       {
          path: "/addArtifact",
-         Component: AddArtifacts
+         element: <PrivateRoute><AddArtifacts></AddArtifacts></PrivateRoute>
+      },
+      {
+        path: "/myArtifacts",
+        element: <PrivateRoute><MyArtifacts></MyArtifacts></PrivateRoute>
+      },
+      {
+        path:"/myUpdate/:id",
+        element:<PrivateRoute><MyUpdate></MyUpdate></PrivateRoute>,
+        loader: ({params})=> fetch(`http://localhost:3000/artifacts/${params.id}`)
       },
       {
         path:"/signUp",
