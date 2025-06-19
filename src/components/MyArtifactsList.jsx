@@ -29,7 +29,7 @@ const MyArtifactsList = ({ artifactCreateByEmail }) => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`http://localhost:3000/artifacts/${_id}`,
+        fetch(`https://historical-artifacts-tracker-server-ten.vercel.app/artifacts/${_id}`,
           {
             method: "DELETE",
           }

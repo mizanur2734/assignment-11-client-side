@@ -23,7 +23,7 @@ const MyUpdate = () => {
     };
     console.log(newArtifact);
     axios
-      .put(`http://localhost:3000/artifacts/${_id}`, newArtifact)
+      .put(`https://historical-artifacts-tracker-server-ten.vercel.app/artifacts/${_id}`, newArtifact)
       .then((res) => {
         console.log(res.data);
         Swal.fire({

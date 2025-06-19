@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Helmet } from "react-helmet";
 
 const useAuth = () => {
   return { user: { email: "mizanur@m.com" } };
@@ -11,7 +12,7 @@ const LikedArtifacts = () => {
 
   useEffect(() => {
     if (user?.email) {
-      fetch(`http://localhost:3000/liked-artifacts?email=${user.email}`)
+      fetch(`https://historical-artifacts-tracker-server-ten.vercel.app/liked-artifacts?email=${user.email}`)
         .then((res) => res.json())
         .then((data) => {
           setLikedArtifacts(data);
@@ -31,6 +32,7 @@ const LikedArtifacts = () => {
 
   return (
     <div>
+    <Helmet><title>Like Artifacts</title></Helmet>
       <h2 className="text-center text-xl mb-2">My Liked Artifacts</h2>
       <ul>
         {likedArtifacts.map((artifact) => (

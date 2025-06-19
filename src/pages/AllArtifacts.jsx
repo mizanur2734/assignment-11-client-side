@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Loading from "../components/Loading";
 import { AuthContext } from "../context/AuthContext";
+import { Helmet } from "react-helmet";
 
 const AllArtifacts = () => {
   const {loading} = useContext(AuthContext)
@@ -9,7 +10,7 @@ const AllArtifacts = () => {
   const [search, setSearch] = useState("")
 
   useEffect(() => {
-    fetch(`http://localhost:3000/searchArtifacts?searchParams=${search}`)
+    fetch(`https://historical-artifacts-tracker-server-ten.vercel.app/searchArtifacts?searchParams=${search}`)
       .then((res) => res.json())
       .then((data) => setArtifacts(data))
       .catch((err) => console.error("Error fetching artifacts:", err));
@@ -21,6 +22,7 @@ const AllArtifacts = () => {
   console.log('search',search, artifacts)
   return (
     <div className="max-w-7xl mx-auto px-4 py-4">
+    <Helmet><title>All Artifacts</title></Helmet>
       <h2 className="text-3xl font-bold text-center mb-2">All Artifacts</h2>
      <input type="text" name="search" id=""  placeholder='Search by name' className='input w-full my-6 p-6 rounded-4xl border-3'  onChange={(e) => setSearch(e.target.value)}/>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">

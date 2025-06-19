@@ -45,7 +45,7 @@ const router = createBrowserRouter([
       {
         path:"/myUpdate/:id",
         element:<PrivateRoute><MyUpdate></MyUpdate></PrivateRoute>,
-        loader: ({params})=> fetch(`http://localhost:3000/artifacts/${params.id}`)
+        loader: ({params})=> fetch(`https://historical-artifacts-tracker-server-ten.vercel.app/artifacts/${params.id}`)
       },
       {
         path:"/likeArtifacts",

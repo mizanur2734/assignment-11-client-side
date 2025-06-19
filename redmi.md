@@ -4,7 +4,7 @@ This is the client-side codebase for the project "Historical Artifacts Tracker",
 
 🌐 Live Site
 
-Live URL: https://your-deployed-site-link.web.app
+Live URL: https://historical-artifacts-tra-20193.web.app/
 
 🎯 Project Purpose
 

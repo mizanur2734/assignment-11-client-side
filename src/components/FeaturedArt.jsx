@@ -7,7 +7,7 @@ const FeaturedArt = () => {
 
   const fetchArtifacts = () => {
     setLoading(true);
-    fetch("http://localhost:3000/artifacts?featured=true") 
+    fetch("https://historical-artifacts-tracker-server-ten.vercel.app/artifacts?featured=true") 
       .then((res) => res.json())
       .then((data) => {
         // Sort artifacts by likeCount descending
