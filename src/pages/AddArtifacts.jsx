@@ -1,10 +1,14 @@
 import React, { useContext } from "react";
 import Swal from "sweetalert2";
 import { AuthContext } from "../context/AuthContext";
+import Loading from "../components/Loading";
 
 const AddArtifacts = () => {
 
-    const { user } = useContext(AuthContext);
+   const { user, loading } = useContext(AuthContext);
+  if(loading){
+    return <Loading/>
+  }
 
   const handleSubmit = (e) => {
     e.preventDefault();

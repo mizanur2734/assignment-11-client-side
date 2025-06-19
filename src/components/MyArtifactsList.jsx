@@ -1,12 +1,19 @@
-import React, { use, useState } from "react";
+import React, { use, useContext, useState } from "react";
 import { Link } from "react-router";
 import Swal from "sweetalert2";
+import { AuthContext } from "../context/AuthContext";
+import Loading from "./Loading";
 
 const MyArtifactsList = ({ artifactCreateByEmail }) => {
   const myArtifacts = use(artifactCreateByEmail);
+  const {loading} = useContext(AuthContext)
   const [artifact, SetArtifact] = useState([])
   const {_id} = myArtifacts
 
+  if(loading){
+    return <Loading/>
+  }
+    
   const handleUpdate = () =>{
     console.log(handleUpdate)
   }

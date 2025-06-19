@@ -135,7 +135,7 @@ const Navbar = () => {
             <label tabIndex={0} className="btn btn-ghost btn-circle avatar">
               <div className="w-10 rounded-full">
                 <img src={user.photoURL} referrerPolicy="no-referrer" alt="user profile" />
-                {/* <img src={data.user_image} referrerPolicy="no-referrer" /> */}
+               
               </div>
             </label>
             <ul
@@ -149,7 +149,7 @@ const Navbar = () => {
                 <Link to="/myArtifacts">My Artifacts</Link>
               </li>
               <li>
-                <Link to="/liked-artifacts">Liked Artifacts</Link>
+                <Link to="/likeArtifacts">Liked Artifacts</Link>
               </li>
               <li>
                 <button onClick={handleSignOut}>Logout</button>

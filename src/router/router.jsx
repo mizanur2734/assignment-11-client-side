@@ -13,6 +13,7 @@ import ArtifactsDetails from '../pages/ArtifactsDetails';
 import PrivateRoute from '../routes/PrivateRoute';
 import MyArtifacts from '../pages/MyArtifacts';
 import MyUpdate from '../pages/MyUpdate';
+import LikedArtifacts from '../pages/LikedArtifacts';
 
 
 const router = createBrowserRouter([
@@ -45,6 +46,10 @@ const router = createBrowserRouter([
         path:"/myUpdate/:id",
         element:<PrivateRoute><MyUpdate></MyUpdate></PrivateRoute>,
         loader: ({params})=> fetch(`http://localhost:3000/artifacts/${params.id}`)
+      },
+      {
+        path:"/likeArtifacts",
+        Component: LikedArtifacts,
       },
       {
         path:"/signUp",
