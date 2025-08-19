@@ -41,10 +41,34 @@ const Footer = () => {
           <h3 className="text-xl font-semibold mb-3">Contact & Social</h3>
           <p className="text-gray-300 text-sm">Email: info@artifactgallery.com</p>
           <div className="flex gap-4 mt-3">
-            <a href="#" className="hover:text-blue-400">Facebook</a>
-            <a href="#" className="hover:text-sky-400">Twitter</a>
-            <a href="#" className="hover:text-pink-400">Instagram</a>
+            <a
+              href="https://www.facebook.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-blue-400"
+            >
+              Facebook
+            </a>
+
+            <a
+              href="https://x.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-sky-400"
+            >
+              Twitter
+            </a>
+
+            <a
+              href="https://www.instagram.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-pink-400"
+            >
+              Instagram
+            </a>
           </div>
+
         </div>
       </div>
 
